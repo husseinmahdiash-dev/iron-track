@@ -1,0 +1,175 @@
+/* ============================================
+   IRON TRACK — Design System
+   حديد وذهب: غرافيت داكن + ذهب الميداليات
+   ============================================ */
+:root {
+  --bg: #0c0e13;
+  --bg2: #10131b;
+  --surface: #171b26;
+  --surface2: #1e2331;
+  --line: rgba(255, 255, 255, 0.07);
+  --line2: rgba(255, 255, 255, 0.14);
+  --text: #eef1f7;
+  --muted: #8b93a7;
+  --gold: #f2c14e;
+  --gold-deep: #d99e2b;
+  --protein: #4fd1c5;
+  --carbs: #f59e6c;
+  --fat: #e879a9;
+  --good: #56d68b;
+  --bad: #f16a6a;
+  --radius: 18px;
+  --font-display: "Lalezar", cursive;
+  --font-body: "IBM Plex Sans Arabic", sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgba(242, 193, 78, 0.07), transparent 60%),
+    radial-gradient(900px 500px at 0% 110%, rgba(79, 209, 197, 0.05), transparent 60%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, .display { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.5px; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- بطاقات ---------- */
+.card {
+  background: linear-gradient(180deg, var(--surface), var(--bg2));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.card.gold-edge { border-top: 2px solid var(--gold); }
+
+/* ---------- أزرار ---------- */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  padding: 12px 22px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: #16130a;
+  box-shadow: 0 6px 24px rgba(242, 193, 78, 0.25);
+}
+.btn-gold:hover { box-shadow: 0 8px 32px rgba(242, 193, 78, 0.4); }
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line2);
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.05); }
+.btn-danger { background: rgba(241, 106, 106, 0.12); color: var(--bad); border: 1px solid rgba(241, 106, 106, 0.3); }
+.btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 10px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- حقول ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 13px; color: var(--muted); font-weight: 500; }
+input, select {
+  font-family: var(--font-body);
+  background: var(--bg);
+  border: 1px solid var(--line2);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  width: 100%;
+}
+input:focus, select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(242, 193, 78, 0.15);
+}
+input::placeholder { color: #5a6275; }
+
+/* ---------- شارات ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 600;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.chip.gold { background: rgba(242, 193, 78, 0.12); color: var(--gold); border-color: rgba(242, 193, 78, 0.25); }
+.chip.good { background: rgba(86, 214, 139, 0.12); color: var(--good); border-color: rgba(86, 214, 139, 0.25); }
+.chip.bad { background: rgba(241, 106, 106, 0.12); color: var(--bad); border-color: rgba(241, 106, 106, 0.25); }
+
+/* ---------- تبويبات ---------- */
+.tabs { display: flex; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 6px; width: fit-content; }
+.tab {
+  font-family: var(--font-body); font-weight: 600; font-size: 14.5px;
+  padding: 10px 20px; border-radius: 10px; border: none; cursor: pointer;
+  background: transparent; color: var(--muted); transition: all 0.15s;
+}
+.tab.active { background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #16130a; }
+.tab:not(.active):hover { color: var(--text); }
+
+/* ---------- جداول ---------- */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: right; font-size: 12.5px; color: var(--muted); font-weight: 600; padding: 10px 12px; border-bottom: 1px solid var(--line2); }
+td { padding: 12px; font-size: 14.5px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: none; }
+
+/* ---------- عناصر خاصة ---------- */
+.stat-num { font-family: var(--font-display); font-size: 34px; line-height: 1; color: var(--gold); }
+.muted { color: var(--muted); font-size: 13.5px; }
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 800px) { .g2, .g3, .g4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .g2, .g3, .g4 { grid-template-columns: 1fr; } }
+
+.row { display: flex; align-items: center; gap: 12px; }
+.between { justify-content: space-between; }
+.wrap { flex-wrap: wrap; }
+
+/* حلقة السعرات — العنصر المميز */
+.ring-wrap { position: relative; width: 190px; height: 190px; margin: 0 auto; }
+.ring-center {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2px;
+}
+
+/* شريط ماكرو */
+.macro-bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,0.07); overflow: hidden; }
+.macro-fill { height: 100%; border-radius: 99px; transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* توهج الدخول */
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 8vw, 84px);
+  line-height: 1.05;
+  background: linear-gradient(135deg, #fff 30%, var(--gold) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.fade-in { animation: fadeUp 0.5s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+::selection { background: rgba(242, 193, 78, 0.3); }
